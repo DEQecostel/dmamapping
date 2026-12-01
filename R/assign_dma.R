@@ -27,12 +27,12 @@ assign_dma <- function(DMA,
 
   # # - TESTING
   # DMA <- DMA_v1
-  # countyname <- "Jefferson County"
-  # gaps <- FALSE
-  # tribal <- TRUE
-  # zcodes <- TRUE
-  # pubyear <- 2019
-  # region <- "eastern"
+  # countyname <- "Jackson County"
+  # gaps <- TRUE
+  # tribal <- FALSE
+  # zcodes <- FALSE
+  # pubyear <- 2015
+  # region <- "western"
   # # --
 
   #load packages
@@ -295,8 +295,9 @@ assign_dma <- function(DMA,
   ##G: Tax Lot Ownership##
   if(nrow(DMA) > 0){
     DMA$DMA_RP_Ab <- ifelse(tolower(DMA$OwnerName) %in% tolower(LU_owner$Owner_Name),
-                             LU_owner$DMA[match(tolower(DMA$OwnerName), stringr::regex(LU_owner$Owner_Name, ignore_case=TRUE))],
-                             DMA$DMA_RP_Ab)
+                            LU_owner$DMA[match(tolower(DMA$OwnerName), tolower(LU_owner$Owner_Name))],
+                            DMA$DMA_RP_Ab)
+
     TaxlotOwners <- DMA %>% dplyr::filter(!is.na(DMA_RP_Ab))
     DMA <- DMA %>% dplyr::filter(is.na(DMA_RP_Ab))
   }
