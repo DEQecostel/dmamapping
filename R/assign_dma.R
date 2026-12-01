@@ -67,6 +67,12 @@ assign_dma <- function(DMA,
     data(LU_nlcd_er)
   }
 
+
+  #Ensure Version field exists before splitting data
+  if (!"Version" %in% names(DMA)) {
+    DMA$Version <- NA_character_
+  }
+
   #create data frame of all polygons with manually edited DMAs
   Edit <- DMA %>%
     dplyr::filter(!is.na(edit))
