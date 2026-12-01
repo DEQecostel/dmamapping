@@ -344,6 +344,7 @@ assign_dma <- function(DMA,
 
   ##I: NLCD
   if(nrow(DMA) > 0){
+    if(zcodes==TRUE){
     DMA$DMA_RP_Ab <- ifelse(DMA$orZClass == "Agriculture & Forestry" &
                                DMA$NLCD_Class == "Forest" &
                                !is.na(DMA$OwnerName),
@@ -368,8 +369,37 @@ assign_dma <- function(DMA,
 
     NLCD <- DMA %>% dplyr::filter(!is.na(DMA_RP_Ab ))
     DMA <- DMA %>% dplyr::filter(is.na(DMA_RP_Ab ))
-  }
+    }
 
+  }
+  if(nrow(DMA) > 0){
+    if(zcodes==FALSE){
+      DMA$DMA_RP_Ab <- ifelse(DMA$PrpClass == "Agriculture & Forestry" &
+                                DMA$NLCD_Class == "Forest" &
+                                !is.na(DMA$OwnerName),
+                              "ODF-Private",
+                              DMA$DMA_RP_Ab)
+
+      DMA$DMA_RP_Ab <- ifelse(DMA$PrpClass == "Agriculture & Forestry" &
+                                DMA$NLCD_Class == "Agriculture" &
+                                !is.na(DMA$OwnerName),
+                              "ODA",
+                              DMA$DMA_RP_Ab)
+
+      DMA$DMA_RP2_Ab <- ifelse(DMA$PrpClass == "Agriculture & Forestry" &
+                                 DMA$DMA_RP_Ab == "ODA",
+                               "ODF-Private",
+                               DMA$DMA_RP2_Ab)
+
+      DMA$DMA_RP2_Ab <- ifelse(DMA$PrpClass == "Agriculture & Forestry" &
+                                 DMA$DMA_RP_Ab == "ODF-Private",
+                               "ODA",
+                               DMA$DMA_RP2_Ab)
+
+      NLCD <- DMA %>% dplyr::filter(!is.na(DMA_RP_Ab ))
+      DMA <- DMA %>% dplyr::filter(is.na(DMA_RP_Ab ))
+    }
+  }
   ##J: Water##
   if(nrow(DMA) > 0){
     if (pubyear==2015){
